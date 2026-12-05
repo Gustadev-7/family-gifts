@@ -262,7 +262,8 @@ Como usamos o Supabase:
 
 - **Só como banco Postgres.** O login é o nosso (código de 6 dígitos + sessão em cookie). Não usamos Supabase Auth.
 - **O navegador nunca fala com o Supabase.** Toda leitura e escrita passa pela API do Next.js na Vercel, que conecta direto no Postgres. A chave pública (`anon`) não é usada no front.
-- **RLS ligado em todas as tabelas, sem nenhuma policy.** Assim, mesmo que alguém descubra a URL e a chave pública do projeto, a API automática do Supabase não devolve nada. O servidor conecta com o usuário dono das tabelas, que não é afetado pelo RLS.
+- **Data API desligada** (Project Settings → Data API). A API automática do Supabase nem existe nos nossos projetos; o site não precisa dela.
+- **RLS ligado em todas as tabelas, sem nenhuma policy.** Segunda camada: se a Data API for ligada por engano, mesmo quem descobrir a URL e a chave pública não recebe nada. O servidor conecta com o usuário dono das tabelas, que não é afetado pelo RLS.
 - **Tipos nativos do Postgres:** `uuid` com `gen_random_uuid()`, `boolean`, `timestamptz`, listas como `text[]` e a lista de desejos como `jsonb`.
 - **Migrations versionadas** no repositório (`supabase/migrations/`), aplicadas com a Supabase CLI.
 
@@ -712,7 +713,7 @@ await sql.begin(async (tx) => {
 | Banco | **Supabase**, plano Free, região South America (São Paulo), perto da Vercel e da família |
 | Domínio | o `*.vercel.app` padrão, ou um domínio próprio se quiserem |
 | Deploy | a cada push na branch `main`; branches viram links de prévia para a equipe testar |
-| Migrations | `supabase db push` a partir de `supabase/migrations/` |
+| Migrations | `npx supabase db push --remote` a partir de `supabase/migrations/`, depois de `supabase link` |
 
 Variáveis de ambiente (só na Vercel e no `.env.local` de cada dev, nunca no repositório):
 
@@ -735,7 +736,7 @@ Variáveis de ambiente (só na Vercel e no `.env.local` de cada dev, nunca no re
 
 - [ ] Projeto Supabase criado na região São Paulo, em nome de alguém da equipe (o dono recebe os emails de aviso).
 - [ ] Migration `0001_schema.sql` aplicada; o painel do Supabase não mostra nenhum alerta de "RLS desabilitado".
-- [ ] Testado que a API automática do Supabase, com a chave `anon`, não devolve nenhuma linha.
+- [ ] Data API desligada no projeto, e RLS sem policies e sem permissões para `anon`/`authenticated` conferidos no SQL Editor (`pg_class.relrowsecurity`, `pg_policies`, `has_table_privilege`).
 - [ ] Variáveis de ambiente na Vercel; nenhum segredo no repositório.
 - [ ] Cron diário rodando (ver em Vercel → Cron Jobs) e um export de teste restaurado num projeto vazio.
 - [ ] Limite de tentativas de login testado (5 erros → bloqueio de 15 min).

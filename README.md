@@ -23,9 +23,7 @@ Site do amigo secreto de Natal da família. Quem organiza cadastra os participan
 
 ## Rodando localmente
 
-> Os comandos abaixo passam a funcionar depois da Etapa 1 (base do projeto).
-
-Pré-requisitos: Node.js 20+, uma conta no Supabase e a [Supabase CLI](https://supabase.com/docs/guides/cli).
+Pré-requisitos: Node.js 20+ e uma conta no Supabase. A [Supabase CLI](https://supabase.com/docs/guides/cli) roda pelo `npx`, sem instalar.
 
 ```bash
 # 1. Instalar dependências
@@ -35,10 +33,13 @@ npm install
 cp .env.example .env.local
 # preencha com os dados do projeto Supabase de desenvolvimento
 
-# 3. Criar as tabelas no banco
-supabase db push
+# 3. Criar as tabelas no banco (uma vez por projeto Supabase)
+npx supabase@latest login
+npx supabase@latest link --project-ref <ref-do-projeto>
+npx supabase@latest db push --remote   # sem --remote, a CLI tenta um banco local no Docker
 
 # 4. Popular com dados de teste (os códigos aparecem no terminal)
+#    Só roda em banco de desenvolvimento: se houver outro evento além da "Família Silva", ele para.
 npm run seed
 
 # 5. Rodar
