@@ -12,7 +12,7 @@ Status: `a fazer` · `em andamento` · `em revisão` (PR aberto) · `feito` (PR 
 
 | # | Etapa | O que entrega | Responsável | Branch | Depende de | Status |
 |---|---|---|---|---|---|---|
-| 1 | Base | Next.js + TypeScript, ESLint, Prettier, Vitest, CI, licença, tokens, fontes, fundo | a definir | `chore/base-setup` | — | em andamento |
+| 1 | Base | Next.js + TypeScript, ESLint, Prettier, Vitest, CI, licença, tokens, fontes, fundo | a definir | `chore/base-setup` | — | em revisão |
 | 2 | Banco | migration aplicada, `lib/db/sql.ts`, seed com família de teste | a definir | `feat/database` | 1 | a fazer |
 | 3 | Sorteio | `lib/sorteio.ts` + testes (1000 execuções) | a definir | `feat/sorteio` | 1 | a fazer |
 | 4 | Acesso | código + HMAC, `/api/entrar`, sessão, limite de tentativas, tela de entrada | a definir | `feat/access` | 2 | a fazer |
