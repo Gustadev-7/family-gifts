@@ -1,0 +1,34 @@
+# dependências
+node_modules/
+
+# Next.js / build
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# variáveis de ambiente (o .env.example pode subir)
+.env
+.env*.local
+.env.development
+.env.production
+
+# Vercel e Supabase local
+.vercel/
+supabase/.temp/
+supabase/.branches/
+
+# testes
+coverage/
+playwright-report/
+test-results/
+
+# sistema e editores
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
