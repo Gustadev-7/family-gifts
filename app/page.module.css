@@ -1,0 +1,14 @@
+.main {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 2rem;
+  color: var(--branco);
+  text-align: center;
+}
+
+.main h1 {
+  font-family: var(--font-gloock), serif;
+  font-size: clamp(2.5rem, 10vw, 4rem);
+  font-weight: 400;
+}
