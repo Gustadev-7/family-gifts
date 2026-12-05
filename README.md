@@ -65,7 +65,4 @@ docs/
 - **[docs/prototipo.html](docs/prototipo.html):** o protótipo com o visual final. Baixe e abra no navegador; o código de teste do organizador é `111111`.
 ## Como contribuir
 
-- Nada direto na `main`: crie uma branch por tarefa (`etapa-4-acesso`, `fix-login`…).
-- Abra um Pull Request; o outro revisa antes do merge.
-- Merge com **Squash and merge**.
-- Nunca commite `.env.local` nem nomes reais da família.
+Veja o [CONTRIBUTING.md](CONTRIBUTING.md): etapas e responsáveis, como criar branches, padrão de commits e Pull Requests.
