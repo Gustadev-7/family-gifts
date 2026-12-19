@@ -6,7 +6,11 @@ A especificação completa está em [docs/REQUISITOS.md](docs/REQUISITOS.md).
 
 ## Etapas
 
-A troca é em **24/12/2026**. As etapas 1 a 10 precisam estar prontas até lá; as etapas 11 e 12 podem ficar para depois.
+A troca é em **24/12/2026** e o sorteio precisa acontecer antes. Prioridade, combinada em 18/12:
+
+1. **Até ~21/12:** etapas 5 a 8 (o mínimo para a família usar) e o deploy na Vercel.
+2. **Até 24/12, se der tempo:** etapa 9 (telão). Sem ela, a revelação acontece na festa do jeito tradicional.
+3. **Depois do Natal:** etapas 10 a 12. Até lá, o backup é manual (`supabase db dump`) antes do sorteio.
 
 Status: `a fazer` · `em andamento` · `em revisão` (PR aberto) · `feito` (PR na `main`)
 
@@ -14,16 +18,16 @@ Status: `a fazer` · `em andamento` · `em revisão` (PR aberto) · `feito` (PR 
 |---|---|---|---|---|---|---|
 | 1 | Base | Next.js + TypeScript, ESLint, Prettier, Vitest, CI, licença, tokens, fontes, fundo | RonaldWBJr | `chore/base-setup` | — | feito |
 | 2 | Banco | migration aplicada, `lib/db/sql.ts`, seed com família de teste | Gustadev-7 | `feat/database` | 1 | feito |
-| 3 | Sorteio | `lib/sorteio.ts` + testes (1000 execuções) | Gustadev-7 | `feat/sorteio-and-access` | 1 | em andamento |
-| 4 | Acesso | código + HMAC, `/api/entrar`, sessão, limite de tentativas, tela de entrada | Gustadev-7 | `feat/sorteio-and-access` | 2 | em andamento |
+| 3 | Sorteio | `lib/sorteio.ts` + testes (1000 execuções) | Gustadev-7 | `feat/sorteio-and-access` | 1 | feito |
+| 4 | Acesso | código + HMAC, `/api/entrar`, sessão, limite de tentativas, tela de entrada | Gustadev-7 | `feat/sorteio-and-access` | 2 | feito |
 | 5 | Organizar | combinado, participantes, envio do código, restrições | a definir | `feat/organizar` | 4 | a fazer |
 | 6 | Meu gosto | formulário de preferências (seção 5.3) | a definir | `feat/meu-gosto` | 4 | a fazer |
 | 7 | Início | saudação, contagem, combinado, quem já preencheu | a definir | `feat/inicio` | 4 | a fazer |
 | 8 | Sorteio e papelzinho | `/api/sorteio`, animação de embaralhar, aba Sorteado | a definir | `feat/papelzinho` | 3, 5, 6 | a fazer |
-| 9 | Telão | revelação para a TV (seção 3.7) | a definir | `feat/telao` | 8 | a fazer |
-| 10 | Acabamento | "É hoje!", sons, animação de login, cron e backup, Playwright | a definir | `feat/finishing` | 8 | a fazer |
-| 11 | Modo demo | `DEMO_MODE`, família fictícia, reset diário, deploy da demo | a definir | `feat/demo-mode` | 10 | a fazer |
-| 12 | README | README de portfólio em inglês | a definir | `docs/portfolio-readme` | 11 | a fazer |
+| 9 | Telão | revelação para a TV (seção 3.7) | a definir | `feat/telao` | 8 | a fazer (se der tempo) |
+| 10 | Acabamento | "É hoje!", sons, animação de login, cron e backup, Playwright | a definir | `feat/finishing` | 8 | depois do Natal |
+| 11 | Modo demo | `DEMO_MODE`, família fictícia, reset diário, deploy da demo | a definir | `feat/demo-mode` | 10 | depois do Natal |
+| 12 | README | README de portfólio em inglês | a definir | `docs/portfolio-readme` | 11 | depois do Natal |
 
 Depois da etapa 1, dá para dividir em duas frentes em paralelo:
 
