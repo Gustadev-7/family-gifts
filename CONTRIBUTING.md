@@ -12,10 +12,10 @@ Status: `a fazer` · `em andamento` · `em revisão` (PR aberto) · `feito` (PR 
 
 | # | Etapa | O que entrega | Responsável | Branch | Depende de | Status |
 |---|---|---|---|---|---|---|
-| 1 | Base | Next.js + TypeScript, ESLint, Prettier, Vitest, CI, licença, tokens, fontes, fundo | RonaldWBJr | `chore/base-setup` | — | em revisão |
-| 2 | Banco | migration aplicada, `lib/db/sql.ts`, seed com família de teste | Gustadev-7 | `feat/database` | 1 | em revisão |
-| 3 | Sorteio | `lib/sorteio.ts` + testes (1000 execuções) | a definir | `feat/sorteio` | 1 | a fazer |
-| 4 | Acesso | código + HMAC, `/api/entrar`, sessão, limite de tentativas, tela de entrada | a definir | `feat/access` | 2 | a fazer |
+| 1 | Base | Next.js + TypeScript, ESLint, Prettier, Vitest, CI, licença, tokens, fontes, fundo | RonaldWBJr | `chore/base-setup` | — | feito |
+| 2 | Banco | migration aplicada, `lib/db/sql.ts`, seed com família de teste | Gustadev-7 | `feat/database` | 1 | feito |
+| 3 | Sorteio | `lib/sorteio.ts` + testes (1000 execuções) | Gustadev-7 | `feat/sorteio-and-access` | 1 | em andamento |
+| 4 | Acesso | código + HMAC, `/api/entrar`, sessão, limite de tentativas, tela de entrada | Gustadev-7 | `feat/sorteio-and-access` | 2 | em andamento |
 | 5 | Organizar | combinado, participantes, envio do código, restrições | a definir | `feat/organizar` | 4 | a fazer |
 | 6 | Meu gosto | formulário de preferências (seção 5.3) | a definir | `feat/meu-gosto` | 4 | a fazer |
 | 7 | Início | saudação, contagem, combinado, quem já preencheu | a definir | `feat/inicio` | 4 | a fazer |
