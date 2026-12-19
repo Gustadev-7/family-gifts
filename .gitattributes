@@ -1,0 +1,2 @@
+# Same line endings (LF) on Windows and macOS, so Prettier and diffs agree.
+* text=auto eol=lf
