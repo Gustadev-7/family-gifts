@@ -1,9 +1,6 @@
-import styles from "./page.module.css";
+import { redirect } from "next/navigation";
 
-export default function Home() {
-  return (
-    <main className={styles.main}>
-      <h1>Amigo Secreto</h1>
-    </main>
-  );
+// "/" has no screen of its own: the proxy sends visitors without a session to /entrar.
+export default function Raiz() {
+  redirect("/inicio");
 }
